@@ -1,0 +1,20 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /food/
+
+    # Custom URL aliases
+    RewriteRule ^home/?$ index.php [L]
+    RewriteRule ^team/?$ about-us.php [L]
+    RewriteRule ^menu/?$ food-menu-2.php [L]
+    RewriteRule ^blog/?$ blog.php [L]
+    RewriteRule ^shoping/?$ shop.php [L]
+    RewriteRule ^book/?$ booking.php [L]
+    RewriteRule ^full-blog/?$ blog-single.php [L]
+    RewriteRule ^get-in-touch/?$ contact.php [L]
+
+    # Default rule: remove .php
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME}.php -f
+    RewriteRule ^(.+)$ $1.php [L]
+</IfModule>
